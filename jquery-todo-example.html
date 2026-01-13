@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>jQuery Todo List - Legacy Code to Modernize</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 20px;
+      }
+
+      #todo-app {
+        background: #f5f5f5;
+        padding: 20px;
+        border-radius: 8px;
+      }
+
+      #todo-input {
+        width: 70%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+      }
+
+      #add-btn {
+        padding: 10px 20px;
+        background: #4caf50;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-left: 10px;
+      }
+
+      #add-btn:hover {
+        background: #45a049;
+      }
+
+      #todo-list {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+      }
+
+      .todo-item {
+        background: white;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 4px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background 0.2s;
+      }
+
+      .todo-item:hover {
+        background: #f9f9f9;
+      }
+
+      .todo-item.completed {
+        text-decoration: line-through;
+        opacity: 0.6;
+        background: #e8e8e8;
+      }
+
+      .delete-btn {
+        background: #f44336;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      .delete-btn:hover {
+        background: #da190b;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>📝 Legacy jQuery Todo List</h1>
+    <p>
+      <strong>Your Task:</strong> Convert this to a Vue 3 component using Composition API with
+      TypeScript
+    </p>
+
+    <div id="todo-app">
+      <input type="text" id="todo-input" placeholder="Enter a task" />
+      <button id="add-btn">Add Task</button>
+      <ul id="todo-list"></ul>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        let todos = []
+
+        // Add new todo
+        $('#add-btn').click(function () {
+          const text = $('#todo-input').val()
+          if (text) {
+            todos.push({
+              id: Date.now(),
+              text: text,
+              completed: false,
+            })
+            renderTodos()
+            $('#todo-input').val('')
+          }
+        })
+
+        // Handle Enter key
+        $('#todo-input').keypress(function (e) {
+          if (e.which == 13) {
+            $('#add-btn').click()
+          }
+        })
+
+        // Toggle todo completion
+        $(document).on('click', '.todo-item', function () {
+          const id = $(this).data('id')
+          const todo = todos.find((t) => t.id == id)
+          todo.completed = !todo.completed
+          renderTodos()
+        })
+
+        // Delete todo
+        $(document).on('click', '.delete-btn', function (e) {
+          e.stopPropagation()
+          const id = $(this).parent().data('id')
+          todos = todos.filter((t) => t.id != id)
+          renderTodos()
+        })
+
+        // Render todos to DOM
+        function renderTodos() {
+          $('#todo-list').empty()
+          todos.forEach(function (todo) {
+            const li = $('<li class="todo-item"></li>').data('id', todo.id).text(todo.text)
+
+            if (todo.completed) {
+              li.addClass('completed')
+            }
+
+            const deleteBtn = $('<button class="delete-btn">Delete</button>')
+            li.append(deleteBtn)
+            $('#todo-list').append(li)
+          })
+        }
+      })
+    </script>
+
+    <div style="margin-top: 40px; padding: 20px; background: #fff3cd; border-radius: 8px">
+      <h3>🎯 What to focus on when converting:</h3>
+      <ul>
+        <li>Replace jQuery DOM manipulation with Vue template syntax</li>
+        <li>Replace global state with reactive refs/reactive</li>
+        <li>Replace event delegation with Vue event handlers</li>
+        <li>Add proper TypeScript types for Todo items</li>
+        <li>Consider using v-model for input binding</li>
+        <li>Think about component composition (could you split this?)</li>
+        <li>Add proper form validation</li>
+        <li>Consider accessibility (ARIA labels, keyboard navigation)</li>
+      </ul>
+
+      <h3>💭 Be ready to discuss:</h3>
+      <ul>
+        <li>How would you test each function?</li>
+        <li>What complexities did you remove from the jQuery version?</li>
+        <li>How would you handle persistence (localStorage)?</li>
+        <li>Could this be split into multiple components?</li>
+        <li>How would you add filtering (All/Active/Completed)?</li>
+      </ul>
+    </div>
+  </body>
+</html>
